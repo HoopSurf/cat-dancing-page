@@ -1,0 +1,49 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #ff6b9d;
+  --color-secondary: #ffd93d;
+  --color-accent: #6bcb77;
+  --color-bg-start: #1a1a2e;
+  --color-bg-mid: #16213e;
+  --color-bg-end: #0f3460;
+  --color-text: #ffffff;
+  --color-card: rgba(255, 255, 255, 0.08);
+  --border-radius: 20px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-mid), var(--color-bg-end));
+  background-size: 300% 300%;
+  animation: bg-pulse 8s ease infinite;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}

@@ -1,0 +1,91 @@
+.dancing-cat-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 320px;
+  margin: 0 auto;
+}
+
+.stage-glow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 30px;
+  background: radial-gradient(ellipse, rgba(255, 107, 157, 0.5) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.cat-wrapper {
+  position: relative;
+  cursor: pointer;
+  transform-origin: center bottom;
+  transition: filter 0.2s;
+  will-change: transform;
+}
+
+.cat-wrapper:hover {
+  filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.7));
+}
+
+.cat-image {
+  width: 200px;
+  height: 220px;
+  display: block;
+  user-select: none;
+}
+
+.cat-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.play-hint {
+  background: rgba(255, 107, 157, 0.9);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  animation: bounce 1s ease-in-out infinite;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.5);
+}
+
+.disco-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: disco-light 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Floating music notes */
+.music-note {
+  position: absolute;
+  font-size: 1.4rem;
+  animation: note-float 1.2s ease-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    width: 220px;
+    height: 260px;
+  }
+
+  .cat-image {
+    width: 160px;
+    height: 176px;
+  }
+}
